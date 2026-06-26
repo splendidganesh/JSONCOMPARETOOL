@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>CoreCard Config Compare Tool</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div id="loader" class="loaderContainer">
+
+    <div class="loaderBox">
+
+        <div class="spinner"></div>
+
+        <h2 id="loaderText">
+
+            Comparing Files...
+
+        </h2>
+
+        <p>
+
+            Please wait while ConfigPilot scans
+            the selected machine.
+
+        </p>
+
+    </div>
+
+</div>
+
+<div class="container">
+    <div class="header">
+
+        <div class="logoSection">
+
+            <h1>🚀 ConfigPilot</h1>
+
+            <p>
+                Configuration Compare • Backup • Deploy Utility
+            </p>
+
+        </div>
+
+        <div class="version">
+
+            <span>Version 2.0</span>
+
+        </div>
+
+    </div>
+    
+    <div class="dashboard">
+
+        <div class="leftPanel">
+
+            <div class="card">
+
+                <h2>Configuration</h2>
+
+                <div class="row">
+
+                    <label>📂 Build Path</label>
+
+                    <input
+                        id="buildPath"
+                        value="\\xeon-s11\H\Automation\Autolab\CreditProcessing\Deploy_Label\UI\Application\PublishCode">
+
+                </div>
+
+                <div class="row">
+
+                    <label>🖥 VM Configuration Path</label>
+
+                    <input
+                        id="vmPath"
+                        value="\\vmps1\FinalCoreCredit">
+
+                </div>
+
+                <div class="row">
+
+                    <label>💻 Machine</label>
+
+                    <select id="machines">
+
+                    </select>
+
+                </div>
+
+                <div class="buttonGrid">
+
+                    <button onclick="loadMachines()">
+
+                        📥 Load Machines
+
+                    </button>
+
+                    <button
+                        class="compareBtn"
+                        onclick="compareJsons()">
+
+                        🔍 Compare
+
+                    </button>
+
+                    <button
+                        class="applyBtn"
+                        onclick="applySelected()">
+
+                        🚀 Apply
+
+                    </button>
+
+                    <button
+                        class="excelBtn"
+                        onclick="exportExcel()">
+
+                        📊 Export
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="stats">
+
+                <div class="box">
+
+                    <h2 id="appCount">0</h2>
+
+                    <p>Applications</p>
+
+                </div>
+
+                <div class="box">
+
+                    <h2 id="changeCount">0</h2>
+
+                    <p>Changes</p>
+
+                </div>
+
+                <div class="box">
+
+                    <h2 id="backupCount">0</h2>
+
+                    <p>Backups</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+  <div class="rightPanel">
+
+    <div id="output">
+
+        <div class="emptyState">
+
+            <div class="emptyIcon">
+                🚀
+            </div>
+
+            <h2>Welcome to ConfigPilot</h2>
+
+            <p>
+                Select a machine and click
+                <b>Compare</b>
+                to view configuration changes.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+<div class="statusRow">
+
+    <div id="versionStatus" class="statusBadge">
+        🟢 Environment Healthy
+    </div>
+
+    <div id="lastRefresh">
+        Last Refresh : --
+    </div>
+
+</div>
+
+<div class="envCard">
+
+    <div class="cardHeader">
+
+        <h2>🖥 Environment Information</h2>
+
+        <button onclick="refreshEnvironment()">🔄 Refresh</button>
+
+<div class="row">
+
+    <label>🌐 Environment Machine</label>
+
+<select id="envMachine">
+
+</select>
+
+<button onclick="loadEnvironmentMachines()">
+
+📥 Load Environment Machines
+
+</button>
+
+<button onclick="checkEnvironment()">
+
+🌐 Check Environment
+
+</button>
+    </div>
+
+    <div class="envGrid">
+
+    <div class="envItem">
+        <span>Machine</span>
+        <h3 id="machineName">--</h3>
+    </div>
+
+    <div class="envItem">
+        <span>File Version</span>
+        <h3 id="fileVersion">--</h3>
+    </div>
+
+    <div class="envItem">
+        <span>DB Version</span>
+        <h3 id="dbVersion">--</h3>
+    </div>
+
+    <div class="envItem">
+        <span>Database</span>
+        <h3 id="databaseName">--</h3>
+    </div>
+
+</div>
+
+<div class="statusRow">
+
+    <div id="versionStatus" class="statusBadge">
+
+        Waiting...
+
+    </div>
+
+    <div>
+
+        Last Refresh :
+        <span id="lastRefresh">--</span>
+
+    </div>
+
+
+    </div>
+
+</div>
+
+<footer>
+
+<div class="footerLeft">
+
+⚡ Designed & Developed by
+
+<b>
+
+Ganesh Sonwane
+
+</b>
+
+</div>
+
+<div class="footerRight">
+
+🚀 ConfigPilot v2.0
+
+</div>
+
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
